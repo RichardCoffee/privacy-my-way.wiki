@@ -10,19 +10,21 @@ First, turn WP_DEBUG on.  Open up your wp-config.php file and look for the line 
 
 Comment that line out, and right below it add these two lines:
 
-```define('WP_DEBUG', true);
-define('WP_DEBUG_LOG', true);```
+```
+define('WP_DEBUG', true);
+define('WP_DEBUG_LOG', true);
+```
 
 Save that file.  Now, change to the wp-content directory.  In that directory create an empty file named ```privacy.flg```.  The plugin will now start to generate entries in the ```wp-content/debug.log``` file showing a variety of information about what it is doing.  These entries will appear whenever your WordPress installation does a version check.  You should see the first entries within 12 hours or so.  My experience has been that it will increase the log file by about 50k-60k per day, sometimes more.
 
 You can turn off logging by either reverting the changes to the wp-config.php file (recommended), or removing the ```privacy.flg``` file.
 
 
-## Log Entries
+# Log Entries
 
 These are examples of what the log entries should look like.  Your entries can be somewhat different, depending on the setting you have chosen for the plugin.  If you do not believe you are seeing what you should, open an issue here and include a copy of your log file.  I'll be happy to work with you to get things sorted out.
 
-### Privacy class object
+## Privacy class object
 
 When viewing the log file, the first entry by the plugin should look something like this:
 
@@ -68,7 +70,7 @@ When viewing the log file, the first entry by the plugin should look something l
 
 Yours will look a little different, depending on the plugin settings, but this should give you a general idea of what to expect.
 
-### WordPress version check
+## WordPress version check
 
 The plugin will produce several entries when WordPress checks for a new version of itself.  They should look something like this:
 
@@ -151,7 +153,7 @@ The plugin will produce several entries when WordPress checks for a new version 
 
 Notice that the last entry here is the response from wordpress.org.  Again, your entries will look somewhat different, but they should not be _too_ different.
 
-### Plugins
+## Plugins
 
 These entries are logged when WordPress is checking for plugin updates.  The first entry is the list being reported to wordpress.org, the second is a url check entry, and the third is the response from wordpress.org.
 
@@ -404,7 +406,7 @@ ur site protected even while you sleep. To get started: activate the Akismet plu
 
 )```
 
-### Theme version checks
+## Theme version checks
 
 These entries are representative of what you should be seeing for the theme version checks.  First is the installed themes, second is the reported themes, third is the url check, and fourth is the response from wordpress.org.  Again, your log entries may look different.  My experience has been that there may be multiple sets of these.  It looks like wordpress is actually checking both themes and plugins several times in a row...
 
@@ -540,7 +542,7 @@ These entries are representative of what you should be seeing for the theme vers
 
 )```
 
-## Additional Notes
+# Additional Notes
 
 You will probably see several sets of the plugin and theme entries, or at least that has been my experience.  If you see anything that doesn't look right to you, please let me know by opening an issue here on github.  Please include a _representative section_ of your log.
 
