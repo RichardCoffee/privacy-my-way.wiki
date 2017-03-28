@@ -2,7 +2,9 @@ On this page, I am going to tell you how to find out if the plugin is working co
 
 IMPORTANT:  If you have an version before 1.2.0, and you have WP_DEBUG set to true, then you are _already_ seeing log entries from the plugin.  To make these stop, you have two choices:  Either wait for the 1.2.0 upgrade (should be a couple of days if I have not already released it), or edit privacy-my-way/classes/Trait/Logging.php and set the debug property to false.
 
-# Turn On Logging
+# Seeing it in action
+
+##  Turn on logging
 
 First, turn WP_DEBUG on.  Open up your wp-config.php file and look for the line that says
 
@@ -15,14 +17,20 @@ define('WP_DEBUG', true);
 define('WP_DEBUG_LOG', true);
 ```
 
-Save that file.  Now, change to the wp-content directory.  In that directory create an empty file named ```privacy.flg```.  The plugin will now start to generate entries in the ```wp-content/debug.log``` file showing a variety of information about what it is doing.  These entries will appear whenever your WordPress installation does a version check.  You should see the first entries within 12 hours or so.  My experience has been that it will increase the log file by about 50k-60k per day, sometimes more.
+Save that file.
+
+Next, change to the wp-content directory.  In that directory create an empty file named ```privacy.flg```.  Well, the file doesn't have to be empty.  The plugin doesn't even read the file, it just looks to see if it is there.
+
+The plugin will now start to generate entries in the ```wp-content/debug.log``` file showing a variety of information about what it is doing.  These entries will appear whenever your WordPress installation does a version check.  You should see the first entries within 12 hours or so.  My experience has been that it will increase the log file by about 50k-60k per day, sometimes more.
+
+##  Stop logging
 
 You can turn off logging by either reverting the changes to the wp-config.php file (recommended), or removing the ```privacy.flg``` file.
 
 
-# Log Entries
+# What is it doing?
 
-These are examples of what the log entries should look like.  Your entries can be somewhat different, depending on the setting you have chosen for the plugin.  If you do not believe you are seeing what you should, open an issue here and include a copy of your log file.  I'll be happy to work with you to get things sorted out.
+These are examples of what the log entries should look like.  Your entries can be somewhat different, depending on the setting you have chosen for the plugin.  If you believe you are not seeing what you should, open an issue here and include a _representative section_ of your log file.  I'll be happy to work with you to get things sorted out.
 
 ## Privacy class object
 
@@ -68,7 +76,7 @@ When viewing the log file, the first entry by the plugin should look something l
     [debugging] => 
 )```
 
-Yours will look a little different, depending on the plugin settings, but this should give you a general idea of what to expect.
+Your log entry may look a little different, depending on the plugin settings, but this should give you a general idea of what to expect.
 
 ## WordPress version check
 
@@ -151,7 +159,7 @@ The plugin will produce several entries when WordPress checks for a new version 
 
 )```
 
-Notice that the last entry here is the response from wordpress.org.  Again, your entries will look somewhat different, but they should not be _too_ different.
+Notice that the last entry here is the response from wordpress.org.  Again, your entries may look somewhat different, but they should not be _too_ different.
 
 ## Plugins
 
@@ -408,7 +416,7 @@ ur site protected even while you sleep. To get started: activate the Akismet plu
 
 ## Theme version checks
 
-These entries are representative of what you should be seeing for the theme version checks.  First is the installed themes, second is the reported themes, third is the url check, and fourth is the response from wordpress.org.  Again, your log entries may look different.  My experience has been that there may be multiple sets of these.  It looks like wordpress is actually checking both themes and plugins several times in a row...
+These entries are representative of what you should be seeing for the theme version checks.  First is the installed themes, second is the reported themes, third is the url check, and fourth is the response from wordpress.org.  Again, your log entries may look different.  My experience has been that there may be multiple sets of these.  It looks like wordpress is actually checking both themes and plugins several times in a row.  I suspect these duplicate checks are actually for translations, but I have no way of testing that at this time.
 
 ```[28-Mar-2017 09:39:48 UTC] source:  /your/path/to/public_html/wp-content/plugins/privacy-my-way/classes/privacy.php, filter_themes, 253
 [28-Mar-2017 09:39:48 UTC] https://api.wordpress.org/themes/update-check/1.1/
