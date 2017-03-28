@@ -1,4 +1,4 @@
-On this page, I am going to tell you how to find out if the plugin is working correctly.  It is going to be a little technical, but not difficult if you are comfortable doing that sort of thing.  In fact, if you are comfortable with it, this will be ridiculously easy. 
+On this page, I am going to explain how to find out if the plugin is working correctly.  It is going to be a little technical, but not difficult if you are comfortable doing that sort of thing.  In fact, if you are comfortable with it, this will be ridiculously easy. 
 
 IMPORTANT:  If you have an version before 1.2.0, and you have WP_DEBUG set to true, then you are _already_ seeing log entries from the plugin.  To make these stop, you have two choices:  Either wait for the 1.2.0 upgrade (should be a couple of days if I have not already released it), or edit privacy-my-way/classes/Trait/Logging.php and set the debug property to false.  Okay, actually three choices: you can also download or clone the development branch.   But that's on you.  :)
 
