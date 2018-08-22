@@ -6,7 +6,7 @@ IMPORTANT:  If you have an version before 1.2.0, and you have WP_DEBUG set to tr
 
 ##  Turn on logging
 
-First, turn WP_DEBUG on.  Open up your wp-config.php file and look for the line that says
+Simple, turn WP_DEBUG on.  Open up your wp-config.php file and look for the line that says
 
 ```
 define('WP_DEBUG', false);
@@ -21,13 +21,11 @@ define('WP_DEBUG_LOG', true);
 
 Save that file.
 
-Next, change to the wp-content directory.  In that directory create an empty file named ```privacy.flg```.  Well, the file doesn't have to be empty.  The plugin doesn't even read the file, it just looks to see if it is there.
-
 The plugin will now start to generate entries in the ```wp-content/debug.log``` file showing a variety of information about what it is doing.  These entries will appear whenever your WordPress installation does a version check.  You should see the first entries within 12 hours or so.  My experience has been that it will increase the log file by about 50k-60k per day, sometimes more.
 
 ##  Stop logging
 
-You can turn off logging by either reverting the changes to the wp-config.php file (recommended), or removing the ```privacy.flg``` file.
+You can turn off logging by either reverting the changes to the wp-config.php file.
 
 
 # What is it doing?
