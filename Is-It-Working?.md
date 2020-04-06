@@ -1,3 +1,5 @@
+Ignore this page for the moment.  This no longer works as written.
+
 On this page, I am going to explain how to find out if the plugin is working correctly.  It is going to be a little technical, but not difficult if you are comfortable doing that sort of thing.  In fact, if you are comfortable with it, this will be ridiculously easy. 
 
 # Seeing it in action
